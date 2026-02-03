@@ -6,16 +6,13 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 01:50:33 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 01:58:27 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/03 17:36:13 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <unistd.h>
+#include "ft_printf.h"
 
-ft_puthex_lower(int c);
-
-static size_t	ft_len(unsigned int n)
+static size_t	ft_len(unsigned long n)
 {
 	size_t	i;
 
@@ -35,8 +32,9 @@ int	ft_pointer_address(void *p)
 	unsigned long	i;
 	char			*hex_set_lower;
 
-	i = (unsigned long)&p;
+	i = (unsigned long)p;
 	hex_set_lower = "0123456789abcdef";
+	write(1, "0x", 2);
 	if (i < 16)
 	{
 		write(1, &hex_set_lower[i], 1);
@@ -49,9 +47,11 @@ int	ft_pointer_address(void *p)
 	return (ft_len(i));
 }
 
-int	main(void)
+/* int	main(void)
 {
-	int *x;
-	printf("%p\n", &x);
-	ft_pointer_address(&x);
-}
+	int	i;
+
+	i = 0;
+	printf("%p\n", &i);
+	ft_pointer_address(&i);
+} */

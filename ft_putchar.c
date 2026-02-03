@@ -6,11 +6,11 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 21:46:31 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 01:09:03 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/03 16:37:47 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "ft_printf.h"
 
 int	ft_putchar(int c)
 {

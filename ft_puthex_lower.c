@@ -6,12 +6,11 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 00:56:41 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 01:31:20 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/03 17:28:36 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdio.h>
-#include <unistd.h>
+#include "ft_printf.h"
 
 static size_t	ft_len(unsigned int n)
 {
@@ -28,7 +27,7 @@ static size_t	ft_len(unsigned int n)
 	return (i);
 }
 
-int	ft_puthex_lower(int c)
+int	ft_puthex_lower(unsigned long c)
 {
 	char	*hex_set_lower;
 
@@ -45,9 +44,9 @@ int	ft_puthex_lower(int c)
 	return (ft_len(c));
 }
 
-int	main(void)
+/* int	main(void)
 {
 	ft_puthex_lower(1000);
-	write(1,"\n",1);
+	write(1, "\n", 1);
 	printf("%x", 1000);
-}
+} */

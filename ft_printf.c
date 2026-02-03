@@ -6,19 +6,11 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:43:32 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 01:43:43 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/03 17:44:34 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdarg.h>
-
-ft_putstr(char *s);
-ft_putnbr(int n);
-ft_putchar(int c);
-ft_puthex_lower(int c);
-ft_puthex_upper(int c);
-ft_unsigned_putnbr(unsigned int n);
-
+#include "ft_printf.h"
 
 static int	ft_format_specifier(va_list args, int c)
 {
@@ -57,4 +49,10 @@ int	ft_printf(const char *format, ...)
 			ft_format_specifier(args, format[i + 1]);
 		i++;
 	}
+	return(1);
+}
+
+int main()
+{
+	printf("%d %s",42,"merhaba");
 }

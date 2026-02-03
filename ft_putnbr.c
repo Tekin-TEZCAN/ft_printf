@@ -6,11 +6,11 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/22 20:09:00 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 01:10:09 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/03 16:40:48 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "ft_printf.h"
 
 static size_t	ft_len(int n)
 {
@@ -56,9 +56,4 @@ int	ft_putnbr(int n)
 		ft_putnbr(n % 10);
 	}
 	return (ft_len(n));
-}
-
-int	main(void)
-{
-	ft_putnbr(100);
 }

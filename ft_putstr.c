@@ -6,11 +6,11 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:58:02 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 01:11:11 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/03 16:40:46 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "ft_printf.h"
 
 size_t	ft_strlen(const char *s)
 {

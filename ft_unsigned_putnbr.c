@@ -6,11 +6,11 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 01:40:19 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 01:43:05 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/03 16:40:43 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <unistd.h>
+#include "ft_printf.h"
 
 static size_t	ft_len(unsigned int n)
 {
