@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 01:40:19 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 16:40:43 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/04 13:26:51 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,7 +29,7 @@ static size_t	ft_len(unsigned int n)
 
 int	ft_unsigned_putnbr(unsigned int n)
 {
-	unsigned int a;
+	unsigned int	a;
 
 	a = 0;
 	if (n < 10)

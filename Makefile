@@ -6,11 +6,11 @@
 #    By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/01/24 13:43:52 by ttezcan           #+#    #+#              #
-#    Updated: 2026/02/03 17:42:42 by ttezcan          ###   ########.fr        #
+#    Updated: 2026/02/04 13:25:39 by ttezcan          ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = libprintf.a
+NAME = libftprintf.a
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror -Wunused

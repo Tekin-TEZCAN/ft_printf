@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 01:30:16 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/03 16:40:51 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/04 16:50:24 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,7 @@ static size_t	ft_len(unsigned int n)
 	return (i);
 }
 
-int	ft_puthex_upper(int c)
+int	ft_puthex_upper(unsigned long c)
 {
 	char	*hex_set_lower;
 
