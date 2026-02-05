@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/03 00:56:41 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/04 17:33:15 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/05 16:15:36 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,9 +43,3 @@ int	ft_puthex_lower(unsigned long c)
 	}
 	return (ft_len(c));
 }
-
-/* int main()
-{
-	printf("%d\n",ft_puthex_lower(-1));
-	printf("%d",printf("%p",-1));
-} */
