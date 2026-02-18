@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:43:32 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/04 17:46:49 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/02/18 16:30:22 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -34,6 +34,10 @@ static int	ft_format_specifier(va_list args, int c)
 		count += ft_puthex_upper(va_arg(args, unsigned int));
 	else if (c == '%')
 		count += write(1, "%", 1);
+	while (c == ' ' || !c || (9 <= c && c <= 13))
+		c++;
+	if (c == '\0')
+		count = -1;
 	return (count);
 }
 
@@ -50,18 +54,25 @@ int	ft_printf(const char *format, ...)
 		return (-1);
 	while (format[i])
 	{
-		if (format[i] == '%' && format[i + 1])
+		if (format[i] == '%')
 		{
+			if (!format[i + 1])
+				return (-1);
 			total_count += ft_format_specifier(args, format[i + 1]);
 			i += 2;
 		}
 		else
-		{
-			write(1, &format[i], 1);
-			total_count++;
-			i++;
-		}
+			total_count += write(1, &format[i++], 1);
 	}
 	va_end(args);
 	return (total_count);
 }
+#include <stdio.h>
+
+int	main(void)
+{
+	ft_printf("a%  d",12);
+	printf("\n-----\n");
+	printf("a%  d",12);
+}
+
