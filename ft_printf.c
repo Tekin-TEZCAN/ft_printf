@@ -6,12 +6,13 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:43:32 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/02/18 16:30:22 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/03/04 22:24:00 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <limits.h>
+#include <stdio.h>
 
 static int	ft_format_specifier(va_list args, int c)
 {
@@ -34,10 +35,6 @@ static int	ft_format_specifier(va_list args, int c)
 		count += ft_puthex_upper(va_arg(args, unsigned int));
 	else if (c == '%')
 		count += write(1, "%", 1);
-	while (c == ' ' || !c || (9 <= c && c <= 13))
-		c++;
-	if (c == '\0')
-		count = -1;
 	return (count);
 }
 
@@ -46,16 +43,31 @@ int	ft_printf(const char *format, ...)
 	va_list	args;
 	int		i;
 	int		total_count;
+	int		flag;
+	int		n;
 
 	total_count = 0;
 	va_start(args, format);
 	i = 0;
+	flag = 1;
 	if (!format)
 		return (-1);
 	while (format[i])
 	{
 		if (format[i] == '%')
 		{
+			while (format[i + 1] == ' ' || (9 <= format[i + 1] && format[i
+					+ 1] <= 13))
+			{
+				if (flag)
+				{
+					n = va_arg(args, int);
+					if (n >= 0)
+						total_count += write(1, " ", 1);
+					flag = 0;
+				}
+				++i;
+			}
 			if (!format[i + 1])
 				return (-1);
 			total_count += ft_format_specifier(args, format[i + 1]);
@@ -67,12 +79,11 @@ int	ft_printf(const char *format, ...)
 	va_end(args);
 	return (total_count);
 }
-#include <stdio.h>
 
 int	main(void)
 {
-	ft_printf("a%  d",12);
+	printf("t%dt", ft_printf("a%       d", -12));
 	printf("\n-----\n");
-	printf("a%  d",12);
+	printf("t%dt", printf("a%        d", -12));
+	printf("\n");
 }
-
