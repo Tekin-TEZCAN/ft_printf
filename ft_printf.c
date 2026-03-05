@@ -6,7 +6,7 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:43:32 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/03/05 14:24:31 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/03/05 14:45:27 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,25 +50,18 @@ static int	ft_format_specifier(va_list args, int c, int flag)
 	return (count);
 }
 
-int	ft_printf(const char *format, ...)
+static int	ft_helper_function(int i, const char *format, int total_count,
+		va_list args)
 {
-	va_list	args;
-	int		i;
-	int		total_count;
-	int		flag;
+	int	flag;
 
-	total_count = 0;
-	va_start(args, format);
-	i = 0;
-	if (!format)
-		return (-1);
 	while (format[i])
 	{
 		if (format[i] == '%')
 		{
 			flag = 0;
 			while (format[i + 1] == ' ' || (9 <= format[i + 1] && format[i
-					+ 1] <= 13))
+						+ 1] <= 13))
 			{
 				flag = 1;
 				i++;
@@ -81,14 +74,21 @@ int	ft_printf(const char *format, ...)
 		else
 			total_count += write(1, &format[i++], 1);
 	}
-	va_end(args);
 	return (total_count);
 }
 
-int	main(void)
+int	ft_printf(const char *format, ...)
 {
-	printf("t%dt", ft_printf("a%       d", 12));
-	printf("\n-----\n");
-	printf("t%dt", printf("a%        d", 12));
-	printf("\n");
+	va_list	args;
+	int		i;
+	int		total_count;
+
+	total_count = 0;
+	va_start(args, format);
+	i = 0;
+	if (!format)
+		return (-1);
+	total_count += ft_helper_function(i, format, total_count, args);
+	va_end(args);
+	return (total_count);
 }
