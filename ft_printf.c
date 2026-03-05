@@ -6,13 +6,21 @@
 /*   By: ttezcan <ttezcan@student.42istanbul.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/02/02 20:43:32 by ttezcan           #+#    #+#             */
-/*   Updated: 2026/03/04 22:43:46 by ttezcan          ###   ########.fr       */
+/*   Updated: 2026/03/05 14:24:31 by ttezcan          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 #include <limits.h>
 #include <stdio.h>
+
+static int	ft_helper_space(int n, int count, int flag)
+{
+	if (flag && n >= 0)
+		count += write(1, " ", 1);
+	count += ft_putnbr(n);
+	return (count);
+}
 
 static int	ft_format_specifier(va_list args, int c, int flag)
 {
@@ -25,9 +33,7 @@ static int	ft_format_specifier(va_list args, int c, int flag)
 	else if (c == 'd' || c == 'i')
 	{
 		n = va_arg(args, int);
-		if (flag && n >= 0)
-			count += write(1, " ", 1);
-		count += ft_putnbr(va_arg(args, int));
+		count += ft_helper_space(n, count, flag);
 	}
 	else if (c == 'c')
 		count += ft_putchar(va_arg(args, int));
@@ -60,7 +66,6 @@ int	ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			i++;
 			flag = 0;
 			while (format[i + 1] == ' ' || (9 <= format[i + 1] && format[i
 					+ 1] <= 13))
@@ -71,7 +76,7 @@ int	ft_printf(const char *format, ...)
 			if (!format[i + 1])
 				return (-1);
 			total_count += ft_format_specifier(args, format[i + 1], flag);
-			i++;
+			i += 2;
 		}
 		else
 			total_count += write(1, &format[i++], 1);
